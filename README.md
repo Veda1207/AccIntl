@@ -17,39 +17,12 @@ It suits technology and services sellers, and its source list is strongest for c
 ## What it does not do
 
 - **It does not send anything.** Every message is a draft for you to check and send.
-- **It does not include any data subscription, login or API key.** It uses web search on your own Claude plan. It leaves your other connected tools alone unless you name one during setup or ask for it. Then it uses free, read-only lookups, and asks before spending credits.
+- **It does not include any data subscription or account.** It uses web search on your own Claude plan. It leaves your other connected tools alone unless you name one during setup or ask for it. Then it uses free, read-only lookups, and asks before spending credits.
 - **It does not find or guess** private phone numbers or email addresses.
 - **It does not get past** logins, paywalls or blocked sites. It records that the source was not read.
 - **It does not set prices** or promise ROI or savings.
 - **It does not guarantee accuracy.** The built-in check covers format, citations and message length, not whether a source really says what the brief claims. Open the links before you quote anything.
 - **It is not legal advice.** You are responsible for following the privacy and marketing rules that apply to you.
-
-## Install
-
-Needs Claude Code 2.1.292 or later.
-
-```bash
-claude plugin install account-intel --marketplace Veda1207/AccIntl
-```
-
-The exports need Python 3 and two Python packages, `openpyxl` and `python-docx`. The plugin never installs anything itself: add them the way you normally add Python packages.
-
-### Two versions
-
-The version above ships instructions only, which is what the plugin directory accepts. Claude
-checks each brief against `reference/self-check.md` and writes the exports itself.
-
-A second version on the `with-scripts` branch does the same checks with a Python script that
-exits non-zero on failure, and builds the exports from fixed code. It is stricter and
-repeatable, and it is not in the directory. Install one version or the other, not both. If
-you already added this marketplace, remove it first with
-`claude plugin marketplace remove veda1207-account-intel`, then:
-
-```bash
-claude plugin install account-intel --marketplace Veda1207/AccIntl@with-scripts
-```
-
-Briefs from either version are the same format, so you can move between them.
 
 ## Start
 
@@ -59,23 +32,9 @@ Briefs from either version are the same format, so you can move between them.
 
 ## Examples
 
-```text
-/account-intel:setup brochure.pdf
-```
-
-Reads your brochure, shows the offerings it found, asks what is missing, and saves after you confirm.
-
-```text
-/account-intel:account-intel Tata Consumer Products
-```
-
-Researches the company and prints the brief, with the problems worth raising and the ones you cannot help with.
-
-```text
-/account-intel:account-outreach Tata Consumer Products
-```
-
-Drafts five messages from that brief for you to check and send.
+- `/account-intel:setup` with your brochure attached: shows the offerings it found, asks what is missing, and saves after you confirm.
+- `/account-intel:account-intel Tata Consumer Products`: researches the company and prints the brief, with the problems worth raising and the ones you cannot help with.
+- `/account-intel:account-outreach Tata Consumer Products`: drafts five messages from that brief for you to check and send.
 
 ## Commands
 
@@ -93,10 +52,10 @@ Your profile is saved in `account-intel-profile/` and briefs in `briefs/`, both 
 
 Claude processes what you upload under your own Claude account. The plugin has no server and collects nothing.
 
-## What it runs and fetches
+## What it does with the web and your files
 
-- **Web searches and page downloads** for the company, its industry and its peers. Company names, and names of leaders in public roles, go into those searches. Pages are opened from public sites such as the company website, stock exchanges, news and industry bodies, sometimes with `curl`.
-- **Local file work only, no bundled code.** This version of the plugin ships instructions, not scripts. Claude checks each brief against `reference/self-check.md` and writes the Excel and Word exports itself at run time, using `openpyxl` or `python-docx` in your own environment. Nothing in the plugin makes a network call of its own.
+- **Web searches and page visits** for the company, its industry and its peers. Company names, and names of leaders in public roles, go into those searches. Pages are opened from public sites such as the company website, stock exchanges, news and industry bodies.
+- **Instructions only.** The plugin contains written guidance and no program code. Claude checks each brief against `reference/self-check.md` and creates the Excel and Word files itself.
 - **Files it writes:** `account-intel-profile/` and `briefs/`, after you confirm the profile.
 - **Your own connected tools:** none, unless you allow one by name.
 - **Your uploads:** setup reads only the file, page or text you give it for that purpose, and keeps the summary in `account-intel-profile/` on your side.
@@ -105,7 +64,7 @@ Briefs name business leaders in their public roles, with the source. Delete the 
 
 ## Samples
 
-[`samples/`](samples/) shows a finished profile, brief and messages. The companies, people, figures and sources in it are all made up.
+[The samples folder](samples/) shows a finished profile, brief and messages. The companies, people, figures and sources in it are all made up.
 
 ## Evidence labels
 
@@ -121,8 +80,8 @@ Briefs name business leaders in their public roles, with the source. Delete the 
 
 - **It asks what you sell every time:** the profile is kept per folder. Run Claude Code from the same folder, or run `/account-intel:setup` there.
 - **Many sources say "Search snippet only" or "Blocked":** the site refused automated reading, or your network settings do not allow it. Open those links yourself.
-- **An export fails:** check that Python 3, `openpyxl` and `python-docx` are installed.
-- **The wrong company was researched:** run the command again with the full legal name and city.
+- **An export fails:** creating Excel and Word files depends on where you use Claude. The brief itself is always saved as text.
+- **The wrong company was researched:** ask again with the full legal name and city.
 
 ## Support
 

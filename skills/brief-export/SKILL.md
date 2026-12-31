@@ -1,6 +1,6 @@
 ---
 name: brief-export
-description: How to build the Excel or Word export of an existing account-intel brief. Used by the account-export command after the user has chosen a format.
+description: How to build the Excel or Word export of an existing account-intel brief. Used by the account-export skill after the user has chosen a format.
 user-invocable: false
 ---
 
@@ -9,17 +9,16 @@ user-invocable: false
 Only build after the user has chosen Excel, Word or the one-file pack. Build that one only.
 
 Write the export yourself, from `brief.md` and `sources.json` in
-`${CLAUDE_PROJECT_DIR}/briefs/<slug>`. Put the file in that same folder. Add no fact that
+`briefs/<slug>`. Put the file in that same folder. Add no fact that
 is not in `brief.md`: an export is a reformat, never a rewrite. Do not take anything from
 the `samples` folder.
 
 1. Read `brief.md` and `sources.json` in full. Parse the eight tables and the five
    `- Key: value` lines at the top. If a table is missing or its columns do not match the
-   list in `${CLAUDE_PLUGIN_ROOT}/reference/self-check.md`, stop and tell the user to run the check first.
+   list in [self-check.md](../../reference/self-check.md), stop and tell the user to run the check first.
 
-2. Check the libraries you need are there. If the import fails, build nothing and install
-   nothing: tell the user the export needs `openpyxl` (Excel) or `python-docx` (Word),
-   that the README says how to add them, and that `brief.md` is ready to use meanwhile.
+2. If this environment cannot create Excel or Word files, build nothing and add no software:
+   say so, and tell the user that `brief.md` is ready to use meanwhile.
 
 3. Build the chosen format to the spec below, then reopen the finished file and read it
    back. Confirm every table is present with the right number of rows before you say the
@@ -57,7 +56,7 @@ A short narrative brief, not a dump of tables.
 
 Everything in one Word file, in this order: the five messages from `outreach.md`, the
 discovery questions, the whole brief, then the probing guide from
-`${CLAUDE_PLUGIN_ROOT}/reference/probing-guide.md`.
+[probing-guide.md](../../reference/probing-guide.md).
 
 This one is for the user's own use, not for the customer. Say so when you report the path.
 If `outreach.md` does not exist, build the rest and say which part is missing.

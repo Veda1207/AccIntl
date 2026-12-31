@@ -5,7 +5,7 @@ that applies, fix each failure, and re-check. Fix a failure by correcting the ev
 or lowering the claim, never by inventing a source.
 
 A pass means the format and the citations hold together. It does not mean the sources
-say what the brief claims: step 5 of the brief command is what checks that.
+say what the brief claims: step 5 of the account-intel skill is what checks that.
 
 Report the result as `PASSED` or `FAILED`, with one line per failure. If anything below
 cannot be checked, say which rule and why, rather than passing it silently.

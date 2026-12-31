@@ -1,12 +1,12 @@
 ---
 name: industry-analysis
-description: Rules for the industry layer and procurement signals in an account-intel brief. Used by the account-intel commands and the industry-researcher agent.
+description: Rules for the industry layer and procurement signals in an account-intel brief. Used by the account-intel skill.
 user-invocable: false
 ---
 
 # Industry analysis
 
-Read `${CLAUDE_PLUGIN_ROOT}/reference/sources.md` for the source list, access limits and fallbacks.
+Read [sources.md](../../reference/sources.md) for the source list, access limits and fallbacks.
 
 ## Evidence
 

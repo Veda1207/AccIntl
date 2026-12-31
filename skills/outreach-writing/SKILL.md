@@ -1,12 +1,14 @@
 ---
 name: outreach-writing
-description: Rules for the cold pitch, email, LinkedIn and WhatsApp messages written from an existing account-intel brief. Used by the account-outreach command.
+description: Rules for the cold pitch, email, LinkedIn and WhatsApp messages written from an existing account-intel brief. Used by the account-outreach skill.
 user-invocable: false
 ---
 
 # Outreach writing
 
-Read `${CLAUDE_PROJECT_DIR}/account-intel-profile/profile.md` (signature, offerings), `${CLAUDE_PLUGIN_ROOT}/reference/personas.md` and `${CLAUDE_PLUGIN_ROOT}/reference/probing-guide.md`.
+Read `account-intel-profile/profile.md` (signature, offerings), [personas.md](../../reference/personas.md) and [probing-guide.md](../../reference/probing-guide.md).
+
+The `account-intel-profile/` folder is in the user's current project folder, not in the plugin.
 
 ## Choose the angle
 
@@ -80,4 +82,4 @@ Characters: <count>
 Check you have a lawful basis to message this person. Unsolicited business WhatsApp to a personal number is a real risk under the DPDP Act, and it annoys people.
 ````
 
-Counts come from actually counting each message, with a command such as `wc -m` where one is available, never from estimating.
+Counts come from actually counting each message exactly, never from estimating.

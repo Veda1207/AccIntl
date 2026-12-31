@@ -1,6 +1,6 @@
 ---
 name: solution-mapping
-description: Rules for turning account signals into the solution map in an account-intel brief, vendor-neutral, including "no clear fit". Used by the account-intel commands.
+description: Rules for turning account signals into the solution map in an account-intel brief, vendor-neutral, including "no clear fit". Used by the account-intel and account-refresh skills.
 user-invocable: false
 ---
 
@@ -8,10 +8,12 @@ user-invocable: false
 
 Read these first:
 
-- `${CLAUDE_PLUGIN_ROOT}/reference/solution-catalogue.md`
-- `${CLAUDE_PROJECT_DIR}/account-intel-profile/delivery-scope.md`
-- `${CLAUDE_PROJECT_DIR}/account-intel-profile/profile.md`
-- `${CLAUDE_PLUGIN_ROOT}/reference/probing-guide.md`
+- [solution-catalogue.md](../../reference/solution-catalogue.md)
+- `account-intel-profile/delivery-scope.md`
+- `account-intel-profile/profile.md`
+- [probing-guide.md](../../reference/probing-guide.md)
+
+The `account-intel-profile/` folder is in the user's current project folder, not in the plugin.
 
 ## Order of work
 
