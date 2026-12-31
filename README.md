@@ -29,8 +29,16 @@ It suits technology and services sellers, and its source list is strongest for c
 Needs Claude Code 2.1.292 or later.
 
 ```bash
+claude plugin install account-intel --marketplace Veda1207/AccIntl@with-scripts
+```
+
+This branch checks briefs and builds exports with Python scripts, and researches with two agents in parallel. The `main` branch is a simpler version with written guidance only. Install one or the other, not both. For the simpler one:
+
+```bash
 claude plugin install account-intel --marketplace Veda1207/AccIntl
 ```
+
+To switch, first run `claude plugin marketplace remove veda1207-account-intel`.
 
 The format checks need Python 3. The exports also need two Python packages, `openpyxl` and `python-docx`. The plugin never installs anything itself: add them the way you normally add Python packages.
 
