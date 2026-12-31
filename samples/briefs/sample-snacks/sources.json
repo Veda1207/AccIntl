@@ -1,0 +1,56 @@
+[
+  {
+    "id": "S1",
+    "url": "https://example.com/sample/results",
+    "publisher": "Sample Snacks Limited (made up)",
+    "published": "2026-11-12",
+    "date_accessed": "2026-12-31",
+    "used_for": "Results, distributors, plant",
+    "access_status": "Read in full (dummy)"
+  },
+  {
+    "id": "S2",
+    "url": "https://example.com/sample/new-plant",
+    "publisher": "Example Business News (made up)",
+    "published": "2026-10-06",
+    "date_accessed": "2026-12-31",
+    "used_for": "New plant",
+    "access_status": "Search snippet only (dummy)"
+  },
+  {
+    "id": "S3",
+    "url": "https://example.com/sample/sales-head",
+    "publisher": "Example Trade Weekly (made up)",
+    "published": "2026-08-18",
+    "date_accessed": "2026-12-31",
+    "used_for": "Head of Sales appointment",
+    "access_status": "Read in full (dummy)"
+  },
+  {
+    "id": "S4",
+    "url": "https://example.com/sample/company-profile",
+    "publisher": "Sample Snacks Limited (made up)",
+    "published": "undated",
+    "date_accessed": "2026-12-31",
+    "used_for": "Company facts and leadership",
+    "access_status": "Read in full (dummy)"
+  },
+  {
+    "id": "S5",
+    "url": "https://example.com/sample/industry-report",
+    "publisher": "Example Snack Association (made up)",
+    "published": "2026-07-01",
+    "date_accessed": "2026-12-31",
+    "used_for": "Industry context",
+    "access_status": "Read in full (dummy)"
+  },
+  {
+    "id": "S6",
+    "url": "https://example.com/sample/peer-news",
+    "publisher": "Example Business News (made up)",
+    "published": "2026-09-15",
+    "date_accessed": "2026-12-31",
+    "used_for": "Peer signal",
+    "access_status": "Search snippet only (dummy)"
+  }
+]

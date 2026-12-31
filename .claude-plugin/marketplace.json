@@ -1,0 +1,12 @@
+{
+  "name": "veda1207-account-intel",
+  "description": "Account Intel: sourced account briefs, probing questions and draft outreach.",
+  "owner": { "name": "Veda1207" },
+  "plugins": [
+    {
+      "name": "account-intel",
+      "source": "./",
+      "description": "Sourced account briefs, probing questions and draft outreach, based on the offerings you upload."
+    }
+  ]
+}

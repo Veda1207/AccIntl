@@ -1,0 +1,11 @@
+{
+  "name": "account-intel",
+  "displayName": "Account Intel",
+  "version": "1.0.0",
+  "description": "Turns a company name into a sourced account brief, probing questions and draft outreach, based on the offerings you upload. Does not send messages, include contact data, set prices or guess missing facts.",
+  "author": { "name": "Veda1207" },
+  "homepage": "https://github.com/Veda1207/AccIntl",
+  "repository": "https://github.com/Veda1207/AccIntl",
+  "license": "MIT",
+  "keywords": ["sales", "account-research", "discovery", "outreach", "india"]
+}
