@@ -49,7 +49,7 @@ Raids, inspections, tax searches, litigation, accidents, layoffs and deaths go i
 
 ## Output: eight tables, this order, these columns
 
-File: `briefs/<company-slug>/brief.md`. The export scripts and checker parse it, so keep headings and columns exactly as below. Escape a literal pipe as `\|`.
+File: `briefs/<company-slug>/brief.md`. The self-check and exports rely on them, so keep headings and columns exactly as below. Escape a literal pipe as `\|`.
 
 Cite as `[S3](https://full-url), 4 Nov 2026`, where S3 is the row number in table 8 and the date is when the source was published, or `accessed 31 Dec 2026` if undated.
 

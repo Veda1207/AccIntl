@@ -41,11 +41,12 @@ checks each brief against `reference/self-check.md` and writes the exports itsel
 
 A second version on the `with-scripts` branch does the same checks with a Python script that
 exits non-zero on failure, and builds the exports from fixed code. It is stricter and
-repeatable, and it is not in the directory. Install it directly:
+repeatable, and it is not in the directory. Install one version or the other, not both. If
+you already added this marketplace, remove it first with
+`claude plugin marketplace remove veda1207-account-intel`, then:
 
 ```bash
-git clone -b with-scripts https://github.com/Veda1207/AccIntl
-claude plugin install ./AccIntl
+claude plugin install account-intel --marketplace Veda1207/AccIntl@with-scripts
 ```
 
 Briefs from either version are the same format, so you can move between them.

@@ -80,4 +80,4 @@ Characters: <count>
 Check you have a lawful basis to message this person. Unsolicited business WhatsApp to a personal number is a real risk under the DPDP Act, and it annoys people.
 ````
 
-Counts come from the checker, never from estimating.
+Counts come from actually counting each message, with a command such as `wc -m` where one is available, never from estimating.

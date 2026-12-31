@@ -15,7 +15,7 @@ the `samples` folder.
 
 1. Read `brief.md` and `sources.json` in full. Parse the eight tables and the five
    `- Key: value` lines at the top. If a table is missing or its columns do not match the
-   list in `reference/self-check.md`, stop and tell the user to run the check first.
+   list in `${CLAUDE_PLUGIN_ROOT}/reference/self-check.md`, stop and tell the user to run the check first.
 
 2. Check the libraries you need are there. If the import fails, build nothing and install
    nothing: tell the user the export needs `openpyxl` (Excel) or `python-docx` (Word),
