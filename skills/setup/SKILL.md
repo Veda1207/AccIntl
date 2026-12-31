@@ -16,6 +16,7 @@ The profile lives in `${CLAUDE_PROJECT_DIR}/account-intel-profile/`: `profile.md
    - **Your solutions and offerings.** Ask them to upload or attach a brochure, sales deck, service list or product sheet (PDF, Word, PowerPoint, Excel or text), or give a file path or website. Pasted text is fine too.
    - **What you deliver yourselves** and what needs a partner.
    - **Your signature**: name, title, company, city. Phone, email and LinkedIn only if they want them in messages.
+   - **Connected tools**: whether briefs may look things up in a contact database or CRM they have connected to Claude, and which one. The default is none.
    - **Clients you have permission to name**, if any. "None" is a good answer.
 
    Say that prices, contracts and confidential customer files are not needed.

@@ -17,7 +17,7 @@ If `${CLAUDE_PROJECT_DIR}/account-intel-profile/profile.md` or `${CLAUDE_PROJECT
 2. **Existing brief**: if `Generated` is under 30 days ago, do not re-run. Say how old it is, offer `/account-intel:account-refresh <company>`, and stop unless the user has already asked for a full re-run.
 3. **Identify the entity** with one or two searches, so both researchers work on the same company. If two unrelated companies match, ask.
 4. **Research in parallel**: start both agents in the same message and wait for both.
-   - `account-intel:company-researcher`: the company, its entity names, today's date.
+   - `account-intel:company-researcher`: the company, its entity names, today's date, and any tool the profile lists under "Connected tools that may be used" (or "none").
    - `account-intel:industry-researcher`: the sub-sector, the company name, today's date.
 
    They return findings and write nothing. If one fails, do its work here and say so.

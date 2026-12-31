@@ -8,10 +8,10 @@ user-invocable: false
 
 Only build after the user has chosen Excel, Word or the one-file pack. Build that one only.
 
-1. Check the libraries. If either import fails, install it and say so.
+1. Check that Python 3 and the libraries are there. If the check fails, build nothing and install nothing: tell the user the exports need the Python packages `openpyxl` and `python-docx`, that the README says how to add them, and that `brief.md` is ready to use meanwhile.
 
    ```bash
-   python3 -c "import openpyxl, docx" || python3 -m pip install openpyxl python-docx
+   python3 -c "import openpyxl, docx"
    ```
 
 2. Build the chosen format:

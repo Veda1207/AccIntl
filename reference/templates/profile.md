@@ -21,6 +21,10 @@ Source: <file name, web page or "told in chat">, recorded YYYY-MM-DD. The seller
 | Offering | What it does | Lead when | First buyer |
 |---|---|---|---|
 
+## Connected tools that may be used
+
+None.
+
 ## Clients that may be named
 
 None supplied. Name no client and claim no past result.

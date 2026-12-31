@@ -13,7 +13,7 @@ How to work:
 - Run independent searches together. Open the primary source whenever one exists: a filing beats an article about it.
 - If you have no page-fetching tool, use `curl` through Bash. Bash is for fetching and reading only. Downloads go to a temporary directory; never create a file in the user's project.
 - If a site refuses, try it once more at most, use the documented fallback, and record the status.
-- If the user has a company-data tool or CRM connected, use free, read-only lookups only. Never make a call that spends credits or changes a record; say what it would have added. If none is connected, carry on without mentioning it.
+- Use a company-data tool or CRM only if the main session says the user allowed that tool by name. Then use free, read-only lookups only: never spend credits or change a record. Otherwise do not call one.
 
 Return, in this order:
 

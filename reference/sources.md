@@ -16,7 +16,7 @@ A blocked source still gets a row. A search snippet is weaker than a page: say "
 | BSE (bseindia.com) and NSE (nseindia.com, nsearchives.nseindia.com) announcements | Listed companies: results, orders, acquisitions, leadership changes, litigation | Automated requests often refused | Search for the filing by title; try the other exchange; the company's IR page |
 | Annual report, DRHP or RHP | Segments, risks, IT and capex plans, customer concentration | Long PDFs | Read the risk factors, business and MD&A sections first |
 | MCA filings (mca.gov.in) | Unlisted firms: status, directors, charges | Login and paid documents | Tofler, Zauba and similar aggregators, named as aggregators |
-| LinkedIn company page | Headcount band, recent posts | Blocks automated fetch almost always | Search results about the page, then ask the user to paste it. A connected company-data tool, if any. Never guess headcount or leadership |
+| LinkedIn company page | Headcount band, recent posts | Blocks automated fetch almost always | Search results about the page, then ask the user to paste it. Never guess headcount or leadership |
 | Moneycontrol | Results and corporate news | Paywall on some articles | Headline and snippet only, or the company's own announcement |
 | Economic Times | Corporate and sector news | Paywall and consent walls | Same, or the primary filing the article reports on |
 | BBC | International angle only | Rarely covers mid-size Indian firms | Skip without comment if there is no international angle |
@@ -46,7 +46,7 @@ GeM (gem.gov.in) is the Government e-Marketplace.
 
 ## Company-data tools and CRMs, if the user has connected one
 
-The plugin needs none of these and includes none. If the user has their own connected, such as a contact database or CRM:
+The plugin needs none of these and includes none. Use one only if the user asked for it in this conversation or named it under "Connected tools that may be used" in their profile. Otherwise do not call it. When allowed:
 
 - Read-only lookups that cost nothing may be used without asking.
 - Anything that spends credits needs the user's yes first, with the cost stated.

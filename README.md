@@ -17,7 +17,7 @@ It suits technology and services sellers, and its source list is strongest for c
 ## What it does not do
 
 - **It does not send anything.** Every message is a draft for you to check and send.
-- **It does not include any data subscription, login or API key.** It uses web search on your own Claude plan. If you have connected your own company-data tool or CRM, it may use free, read-only lookups there. It asks before spending credits.
+- **It does not include any data subscription, login or API key.** It uses web search on your own Claude plan. It leaves your other connected tools alone unless you name one during setup or ask for it. Then it uses free, read-only lookups, and asks before spending credits.
 - **It does not find or guess** private phone numbers or email addresses.
 - **It does not get past** logins, paywalls or blocked sites. It records that the source was not read.
 - **It does not set prices** or promise ROI or savings.
@@ -32,13 +32,33 @@ Needs Claude Code 2.1.292 or later.
 claude plugin install account-intel --marketplace Veda1207/AccIntl
 ```
 
-The exports need Python 3 with `openpyxl` and `python-docx`. The export command installs them if they are missing.
+The format checks need Python 3. The exports also need two Python packages, `openpyxl` and `python-docx`. The plugin never installs anything itself: add them the way you normally add Python packages.
 
 ## Start
 
 1. Open Claude Code in the folder where you want your briefs kept.
 2. Run `/account-intel:setup` and upload or point to a file about your solutions. It shows you what it understood before saving.
 3. Run `/account-intel:account-intel <company>`.
+
+## Examples
+
+```text
+/account-intel:setup brochure.pdf
+```
+
+Reads your brochure, shows the offerings it found, asks what is missing, and saves after you confirm.
+
+```text
+/account-intel:account-intel Tata Consumer Products
+```
+
+Researches the company and prints the brief, with the problems worth raising and the ones you cannot help with.
+
+```text
+/account-intel:account-outreach Tata Consumer Products
+```
+
+Drafts five messages from that brief for you to check and send.
 
 ## Commands
 
@@ -54,11 +74,21 @@ The exports need Python 3 with `openpyxl` and `python-docx`. The export command 
 
 Your profile is saved in `account-intel-profile/` and briefs in `briefs/`, both in the folder you run Claude Code from. They stay out of the plugin, so updates do not overwrite them. They can hold personal and customer information, so do not commit them to a public repository.
 
-Claude processes what you upload under your own Claude account, and company names go into web searches.
+Claude processes what you upload under your own Claude account. The plugin has no server and collects nothing.
+
+## What it runs and fetches
+
+- **Web searches and page downloads** for the company, its industry and its peers. Company names, and names of leaders in public roles, go into those searches. Pages are opened from public sites such as the company website, stock exchanges, news and industry bodies, sometimes with `curl`.
+- **Four Python scripts** in `scripts/`: one reads a brief, one checks format and message length, and two build the Excel and Word files. They work on local files only and make no network calls.
+- **Files it writes:** `account-intel-profile/` and `briefs/`, after you confirm the profile.
+- **Your own connected tools:** none, unless you allow one by name.
+- **Your uploads:** setup reads only the file, page or text you give it for that purpose, and keeps the summary in `account-intel-profile/` on your side.
+
+Briefs name business leaders in their public roles, with the source. Delete the brief's folder to remove them.
 
 ## Samples
 
-[`samples/`](samples/) shows a finished profile, brief, messages and Word pack. The companies, people, figures and sources in it are all made up.
+[`samples/`](samples/) shows a finished profile, brief and messages. The companies, people, figures and sources in it are all made up.
 
 ## Evidence labels
 
@@ -69,6 +99,17 @@ Claude processes what you upload under your own Claude account, and company name
 | Not verified | No source found. A gap to close, not a blank |
 
 **High** confidence needs a dated, observed, company-specific signal. **Medium** needs a company signal plus a reasoning step. **Low** is industry context, a weak signal, or no fit.
+
+## Troubleshooting
+
+- **It asks what you sell every time:** the profile is kept per folder. Run Claude Code from the same folder, or run `/account-intel:setup` there.
+- **Many sources say "Search snippet only" or "Blocked":** the site refused automated reading, or your network settings do not allow it. Open those links yourself.
+- **An export fails:** check that Python 3, `openpyxl` and `python-docx` are installed.
+- **The wrong company was researched:** run the command again with the full legal name and city.
+
+## Support
+
+Report a problem or a security concern in [GitHub issues](https://github.com/Veda1207/AccIntl/issues). Leave customer details and your own profile out of the report.
 
 ## Licence
 
