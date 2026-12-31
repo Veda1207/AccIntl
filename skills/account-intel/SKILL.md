@@ -2,7 +2,6 @@
 name: account-intel
 description: Full sourced workup on one company - eight comparable tables covering snapshot, news, industry, peers, solution map, stakeholders, questions and sources. Use when the user names a company and wants an account brief.
 argument-hint: "<company name>"
-allowed-tools: WebSearch WebFetch Read Skill(account-intel:company-research) Skill(account-intel:solution-mapping) Skill(account-intel:setup) Bash(python3 "${CLAUDE_PLUGIN_ROOT}/scripts/check.py" *)
 ---
 
 # Account brief
@@ -24,11 +23,7 @@ If `${CLAUDE_PROJECT_DIR}/account-intel-profile/profile.md` or `${CLAUDE_PROJECT
 5. **Check the important claims yourself**: re-open or re-search every finding that will support a High or Medium row. Drop what you cannot find again.
 6. **Load** with the Skill tool: the `account-intel:company-research` skill for the format and the `account-intel:solution-mapping` skill for table 5.
 7. **Write** `${CLAUDE_PROJECT_DIR}/briefs/<slug>/brief.md` and `${CLAUDE_PROJECT_DIR}/briefs/<slug>/sources.json`: an array of `{"id","url","publisher","published","date_accessed","used_for","access_status"}`, one per table 8 row. Never write inside the plugin's own folder: an update can replace it.
-8. **Check**: run the command below and fix every ERROR. Fix by correcting the evidence or lowering the claim, never by inventing a source.
-
-   ```bash
-   python3 "${CLAUDE_PLUGIN_ROOT}/scripts/check.py" brief "${CLAUDE_PROJECT_DIR}/briefs/<slug>"
-   ```
+8. **Check**: read `${CLAUDE_PLUGIN_ROOT}/reference/self-check.md` and work through every rule under "Brief" against the file you just wrote. Fix each failure before going on, by correcting the evidence or lowering the claim, never by inventing a source. Say `PASSED`, or `FAILED` with one line per failure, and do not print the tables until it passes.
 
 9. **Print** the Notes and all eight tables as markdown, copied from the file without shortening cells. Build no Excel or Word file. Take nothing from the `samples` folder. End with what could not be verified and the next command, `/account-intel:account-outreach <company>`.
 

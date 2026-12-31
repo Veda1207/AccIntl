@@ -2,7 +2,6 @@
 name: account-refresh
 description: Re-runs only the news layer of an existing account brief and updates what depends on it. Use when a brief exists and the user wants the latest news.
 argument-hint: "<company name>"
-allowed-tools: WebSearch WebFetch Read Skill(account-intel:company-research) Skill(account-intel:solution-mapping) Bash(python3 "${CLAUDE_PLUGIN_ROOT}/scripts/check.py" *)
 ---
 
 # Account refresh
@@ -18,10 +17,6 @@ Company: $ARGUMENTS
    - Table 7: two questions for each High or Medium row, by the table 7 rules in the solution-mapping skill.
    - Table 8 and `sources.json`: add the new sources.
    - Set `News refreshed` to today. Leave `Generated` as it is.
-5. Run the checker and fix every ERROR:
-
-   ```bash
-   python3 "${CLAUDE_PLUGIN_ROOT}/scripts/check.py" brief "${CLAUDE_PROJECT_DIR}/briefs/<slug>"
-   ```
+5. Check: read `${CLAUDE_PLUGIN_ROOT}/reference/self-check.md` and work through every rule under "Brief" against the updated file. Pay particular attention to the citation rules, since the table 2 rows have moved. Fix each failure by correcting the evidence or lowering the claim, never by inventing a source.
 
 6. Print table 2 and any changed solution rows, then say what changed. If nothing new was found, say that. If `outreach.md` exists and relies on a changed row, say it needs rewriting.

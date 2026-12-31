@@ -2,7 +2,6 @@
 name: account-outreach
 description: Writes a cold pitch, email, LinkedIn note, LinkedIn message and WhatsApp from an existing account brief. Use when the user wants outreach for a company that already has a brief.
 argument-hint: "<company name>"
-allowed-tools: Read Skill(account-intel:outreach-writing) Bash(python3 "${CLAUDE_PLUGIN_ROOT}/scripts/check.py" *)
 ---
 
 # Account outreach
@@ -14,10 +13,6 @@ Company: $ARGUMENTS
 2. If `News refreshed` is over 30 days ago, say so and suggest `/account-intel:account-refresh <company>` before sending.
 3. Read the brief, and load the `account-intel:outreach-writing` skill with the Skill tool. Use only facts in the brief.
 4. Write `${CLAUDE_PROJECT_DIR}/briefs/<slug>/outreach.md`.
-5. Run the checker, fix every ERROR, and copy its counts into the file:
-
-   ```bash
-   python3 "${CLAUDE_PLUGIN_ROOT}/scripts/check.py" outreach "${CLAUDE_PROJECT_DIR}/briefs/<slug>"
-   ```
+5. Check: read `${CLAUDE_PLUGIN_ROOT}/reference/self-check.md` and work through every rule under "Outreach". Count the characters of each message yourself, write the counts into the file, and fix every failure. Shorten by cutting words, never by dropping the source or the ask.
 
 6. Print all five messages with their character counts, the source to check, the WhatsApp reminder, and anything left to fill in. Send nothing.

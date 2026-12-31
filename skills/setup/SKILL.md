@@ -2,7 +2,6 @@
 name: setup
 description: Records who the user is and what they sell, from files they upload, so briefs and messages use their own offerings. Use on first run, or when the user wants to change their offerings, services or signature.
 argument-hint: "[file path or website]"
-allowed-tools: Read WebFetch
 ---
 
 # Set up your offerings

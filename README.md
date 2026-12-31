@@ -32,7 +32,23 @@ Needs Claude Code 2.1.292 or later.
 claude plugin install account-intel --marketplace Veda1207/AccIntl
 ```
 
-The format checks need Python 3. The exports also need two Python packages, `openpyxl` and `python-docx`. The plugin never installs anything itself: add them the way you normally add Python packages.
+The exports need Python 3 and two Python packages, `openpyxl` and `python-docx`. The plugin never installs anything itself: add them the way you normally add Python packages.
+
+### Two versions
+
+The version above ships instructions only, which is what the plugin directory accepts. Claude
+checks each brief against `reference/self-check.md` and writes the exports itself.
+
+A second version on the `with-scripts` branch does the same checks with a Python script that
+exits non-zero on failure, and builds the exports from fixed code. It is stricter and
+repeatable, and it is not in the directory. Install it directly:
+
+```bash
+git clone -b with-scripts https://github.com/Veda1207/AccIntl
+claude plugin install ./AccIntl
+```
+
+Briefs from either version are the same format, so you can move between them.
 
 ## Start
 
@@ -79,7 +95,7 @@ Claude processes what you upload under your own Claude account. The plugin has n
 ## What it runs and fetches
 
 - **Web searches and page downloads** for the company, its industry and its peers. Company names, and names of leaders in public roles, go into those searches. Pages are opened from public sites such as the company website, stock exchanges, news and industry bodies, sometimes with `curl`.
-- **Four Python scripts** in `scripts/`: one reads a brief, one checks format and message length, and two build the Excel and Word files. They work on local files only and make no network calls.
+- **Local file work only, no bundled code.** This version of the plugin ships instructions, not scripts. Claude checks each brief against `reference/self-check.md` and writes the Excel and Word exports itself at run time, using `openpyxl` or `python-docx` in your own environment. Nothing in the plugin makes a network call of its own.
 - **Files it writes:** `account-intel-profile/` and `briefs/`, after you confirm the profile.
 - **Your own connected tools:** none, unless you allow one by name.
 - **Your uploads:** setup reads only the file, page or text you give it for that purpose, and keeps the summary in `account-intel-profile/` on your side.
